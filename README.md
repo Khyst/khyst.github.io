@@ -11,7 +11,8 @@ GitHub Pages / Jekyll 기반 개인 포트폴리오입니다. 별도 JavaScript 
 | 이름, 소개, 프로필 사진, CV·외부 링크 | `_includes/sections/home.html` |
 | 연구 관심사 | `_includes/sections/research.html` |
 | 경력, 학력, 기술 목록 | `_includes/sections/experience.html` |
-| 프로젝트 순서, 텔레메트리·경로 계획 프로젝트 | `_includes/sections/projects.html` |
+| 프로젝트 순서, 관제·제어 브릿지·경로 계획 프로젝트 | `_includes/sections/projects.html` |
+| 휴머노이드 수어 인식·대화 | `_includes/projects/sign-language.html` |
 | 양팔 휴머노이드 물체 조작 | `_includes/projects/manipulation.html` |
 | 원격조작 | `_includes/projects/teleoperation.html` |
 | 제스처 인식 | `_includes/projects/gesture.html` |
@@ -35,11 +36,17 @@ GitHub Pages / Jekyll 기반 개인 포트폴리오입니다. 별도 JavaScript 
 
 ## 로컬 확인
 
-Ruby와 Bundler가 설치된 환경에서 프로젝트 폴더 안에서 실행합니다.
+설치 스크립트가 Ruby, Bundler, gem을 한 번에 설치합니다. Windows(Git Bash), Ubuntu/WSL, macOS를 지원합니다.
 
 ```sh
-bundle install
-bundle exec jekyll serve
+bash scripts/setup-local.sh           # 설치만
+bash scripts/setup-local.sh --serve   # 설치 후 바로 로컬 서버 실행
+```
+
+이미 설치되어 있다면 다음 명령만 실행합니다.
+
+```sh
+bundle exec jekyll serve --livereload
 ```
 
 브라우저에서 `http://localhost:4000`을 엽니다. Jekyll이 include를 조합하므로 `index.html` 파일을 직접 열거나 일반 정적 서버만 실행하면 전체 화면이 표시되지 않습니다. GitHub Pages에서는 기존 Jekyll 설정으로 조합됩니다. 저장소의 Pages 배포 방식이 GitHub Actions라면 해당 워크플로에서 Jekyll 빌드를 실행해야 합니다.
