@@ -92,8 +92,10 @@ video { display: block; width: 100%; aspect-ratio: 16 / 10; background: #e6eae3;
 .publication { line-height: 1.9; }
 .record-list { padding: 0; list-style: none; margin: 22px 0; }
 .record-list li { border-bottom: 1px solid var(--line); padding: 14px 0; font-size: 14px; }
-.record-list time { display: block; color: var(--accent); font-size: 12px; margin-bottom: 3px; }
+.record-list time, .record-list .record-tag { display: block; color: var(--accent); font-size: 12px; margin-bottom: 3px; }
 .record-list span { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; }
+.record-list .record-tag { margin-top: 0; }
+.record-list span b { color: var(--text); font-weight: 600; }
 .academic-bottom { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 28px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; }
 .academic-bottom p { font-size: 13px; color: var(--muted); }
 footer { display: flex; justify-content: space-between; flex-wrap: wrap; padding-block: 25px; font-size: 12px; color: var(--muted); gap: 15px; }
