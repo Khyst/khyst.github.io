@@ -16,3 +16,4 @@ exclude:
   - Gemfile.lock
   - vendor
   - .bundle
+  - setup_local.sh

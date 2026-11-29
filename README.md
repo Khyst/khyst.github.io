@@ -36,17 +36,42 @@ GitHub Pages / Jekyll 기반 개인 포트폴리오입니다. 별도 JavaScript 
 
 ## 로컬 확인
 
-설치 스크립트가 Ruby, Bundler, gem을 한 번에 설치합니다. Windows(Git Bash), Ubuntu/WSL, macOS를 지원합니다.
+### 처음 한 번: 환경 준비 (Ubuntu/Debian)
+
+프로젝트 폴더에서 `setup_local.sh`를 실행하면 필요한 패키지와 gem을 한 번에 설치합니다.
 
 ```sh
-bash scripts/setup-local.sh           # 설치만
-bash scripts/setup-local.sh --serve   # 설치 후 바로 로컬 서버 실행
+chmod +x setup_local.sh   # 최초 1회
+./setup_local.sh          # 설치만
+./setup_local.sh --serve  # 설치 후 바로 로컬 서버 실행
 ```
 
-이미 설치되어 있다면 다음 명령만 실행합니다.
+스크립트가 하는 일:
+
+1. `ruby-full`, `ruby-dev`, `ruby-bundler`, `build-essential`, `zlib1g-dev` 중 없는 패키지를 apt로 설치합니다. 이 단계에서 sudo 암호를 묻습니다.
+2. gem을 프로젝트의 `vendor/bundle`에 설치합니다(`bundle install`, sudo 불필요).
+3. `--serve`를 붙이면 `bundle exec jekyll serve`를 실행합니다. `--serve` 뒤의 옵션은 그대로 jekyll에 전달됩니다.
+
+### 이후: 로컬 서버 실행
 
 ```sh
-bundle exec jekyll serve --livereload
+bundle exec jekyll serve
+# 또는
+./setup_local.sh --serve
 ```
 
-브라우저에서 `http://localhost:4000`을 엽니다. Jekyll이 include를 조합하므로 `index.html` 파일을 직접 열거나 일반 정적 서버만 실행하면 전체 화면이 표시되지 않습니다. GitHub Pages에서는 기존 Jekyll 설정으로 조합됩니다. 저장소의 Pages 배포 방식이 GitHub Actions라면 해당 워크플로에서 Jekyll 빌드를 실행해야 합니다.
+브라우저에서 `http://localhost:4000`을 엽니다. 파일을 저장하면 자동으로 다시 빌드되므로 새로고침만 하면 됩니다.
+
+### 문제 해결
+
+| 증상 | 해결 |
+| --- | --- |
+| `mkmf.rb can't find header files for ruby` | `ruby-dev`가 없습니다. `./setup_local.sh`를 다시 실행하거나 `sudo apt install ruby-dev` |
+| `bundler: command not found: jekyll` | `bundle install`이 끝까지 완료되지 않았습니다. 위 오류를 먼저 해결한 뒤 다시 실행 |
+| `Address already in use ... 127.0.0.1:4000` | 4000번 포트를 다른 프로그램이 사용 중입니다. `./setup_local.sh --serve --port 4001`로 실행하고 `http://localhost:4001`을 엽니다. 점유 프로세스 확인: `sudo lsof -i :4000` |
+| `vendor/bundle/.../welcome-to-jekyll.markdown.erb` 날짜 오류 | `_config.yml`의 `exclude`에 `vendor`가 빠졌습니다. 다시 추가합니다 |
+| `To use retry middleware ... faraday-retry` | 경고일 뿐이므로 무시해도 됩니다 |
+
+`_config.yml`에 `exclude`를 직접 지정하면 Jekyll 기본 제외 목록이 대체되므로, `vendor`, `.bundle`, `setup_local.sh` 항목은 지우지 않아야 합니다.
+
+### 참고 Jekyll이 include를 조합하므로 `index.html` 파일을 직접 열거나 일반 정적 서버만 실행하면 전체 화면이 표시되지 않습니다. GitHub Pages에서는 기존 Jekyll 설정으로 조합됩니다. 저장소의 Pages 배포 방식이 GitHub Actions라면 해당 워크플로에서 Jekyll 빌드를 실행해야 합니다.

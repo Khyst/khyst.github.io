@@ -29,7 +29,7 @@ nav { display: flex; flex-wrap: wrap; gap: 24px; font-size: 12px; }
 #research { border-top: 1px solid var(--line); }
 .research-statement { max-width: 880px; }
 .research-statement p { font-size: 23px; line-height: 1.85; letter-spacing: -.5px; margin: 0; }
-.research-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 35px; margin-top: 42px; }
+.research-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 35px; margin-top: 42px; }
 .research-grid article { border-top: 1px solid var(--line); padding-top: 22px; }
 .research-grid h3 { font-size: 19px; margin: 14px 0 10px; }
 .english { font-size: 13px; color: var(--accent); }
