@@ -1,0 +1,5 @@
+* Data-efficient Robot Learning
+: 멀티모달 센서를 활용해 Self-occlusion에 강인하면서 로봇 학습에 필요한 정보를 풍부하게 담은 시연 데이터를 취득하고, 이렇게 얻은 데이터를 서로 다른 Embodiment에 작업 성공을 보존하며 옮길 수 있는 Retargeting 및 Domain Adaptation 방법을 연구하고자 합니다.
+
+* Failure-recovery Task and Motion Planning
+: 자연어 명령을 바탕으로 VLM의 작업 계획을 실제 로봇 행동에 Grounding하고, 실행 중 발생한 실패를 감지해 복구할 수 있는 강건한 TAMP 시스템을 연구하고자 합니다.

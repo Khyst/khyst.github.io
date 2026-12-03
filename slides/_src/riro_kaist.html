@@ -1,0 +1,483 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>김용훈 · Research Interest &amp; Plan · KAIST RIRO Lab</title>
+<style>
+  @page { size: 960px 540px; margin: 0; }
+  :root {
+    --bg: #F7F7F4;
+    --g: #2F5D46;
+    --g-dark: #213B2E;
+    --g-light: #E8F0EB;
+    --g-mid: #9DBBA9;
+    --ink: #1E2A23;
+    --body: #3B4540;
+    --muted: #7A817C;
+    --line: #DADDD8;
+    --ph: #E2E3DF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); }
+  body {
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    color: var(--body);
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    word-break: keep-all;
+  }
+  .slide {
+    width: 960px; height: 540px; position: relative; overflow: hidden;
+    background: var(--bg); page-break-after: always; break-after: page;
+    padding: 44px 54px 0;
+  }
+  .slide:last-child { page-break-after: auto; break-after: auto; }
+  .eyebrow { font-size: 10.5px; font-weight: 700; letter-spacing: .16em; color: var(--g); }
+  h2 { font-size: 25px; font-weight: 700; color: var(--ink); margin-top: 10px; letter-spacing: -.01em; }
+  .footer {
+    position: absolute; left: 54px; right: 54px; bottom: 22px;
+    border-top: 1px solid var(--line); padding-top: 8px;
+    display: flex; justify-content: space-between; font-size: 8.5px; color: var(--muted); letter-spacing: .02em;
+  }
+  .en { font-style: italic; color: var(--g); font-weight: 400; }
+  .ph-img {
+    background: var(--ph); border-radius: 6px; display: flex; align-items: center; justify-content: center;
+    color: #8E918C; font-size: 9px; letter-spacing: .08em; text-align: center; line-height: 1.5;
+  }
+  .todo {
+    border: 1px dashed #B7A46A; background: #FBF7EA; color: #7A6A33; border-radius: 4px;
+    font-size: 9.5px; padding: 5px 8px; line-height: 1.5;
+  }
+
+  /* ---------- 1. cover ---------- */
+  .cover { padding: 0; }
+  .cover .bar { position: absolute; left: 0; top: 0; bottom: 0; width: 10px; background: var(--g); }
+  .cover .left { position: absolute; left: 72px; top: 118px; width: 560px; }
+  .cover .eyebrow { font-size: 11px; }
+  .cover h1 { font-size: 33px; line-height: 1.32; color: var(--ink); font-weight: 700; margin-top: 16px; letter-spacing: -.02em; }
+  .cover .tag { display: inline-block; margin-top: 12px; font-size: 10px; color: var(--muted); }
+  .cover .who { margin-top: 34px; display: flex; align-items: baseline; gap: 12px; }
+  .cover .who b { font-size: 22px; color: var(--ink); }
+  .cover .who span { font-size: 15px; color: var(--muted); }
+  .cover .lab { margin-top: 12px; font-size: 12.5px; line-height: 1.8; color: var(--body); }
+  .cover .lab strong { color: var(--g); font-weight: 700; }
+  .cover .photo {
+    position: absolute; right: 72px; top: 118px; width: 220px; height: 274px; border-radius: 6px;
+    background: url("../../images/figure.jpg") center/cover; box-shadow: 0 10px 30px rgba(0,0,0,.10);
+  }
+
+  /* ---------- 2. interest ---------- */
+  .lead { margin-top: 18px; border-left: 4px solid var(--g); padding: 2px 0 2px 18px; }
+  .lead p { font-size: 16.5px; font-weight: 700; line-height: 1.6; color: var(--ink); }
+  .lead p em { font-style: normal; color: var(--g); }
+  .worlds b { color: var(--g); }
+  .qcard { min-height: 170px; }
+  .qflow { margin-top: 48px; display: grid; grid-template-columns: 1fr 34px 1fr 34px 210px; align-items: stretch; }
+  .qcard { background: var(--g); color: #fff; border-radius: 8px; padding: 18px 20px; }
+  .qcard .k { font-size: 10px; letter-spacing: .14em; font-weight: 700; color: #BFD6C8; }
+  .qcard .t { font-size: 12.5px; font-weight: 700; margin-top: 4px; color: #DCEAE1; }
+  .qcard .q { font-size: 14px; line-height: 1.6; margin-top: 12px; font-weight: 500; }
+  .arrow { display: flex; align-items: center; justify-content: center; }
+  .goal { background: var(--g-light); border-radius: 8px; padding: 18px 18px; display: flex; flex-direction: column; justify-content: center; }
+  .goal .k { font-size: 10px; letter-spacing: .14em; font-weight: 700; color: var(--g); }
+  .goal .t { font-size: 15px; font-weight: 700; color: var(--ink); margin-top: 8px; line-height: 1.45; }
+  .goal .s { font-size: 10.5px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+  .worlds { display: grid; grid-template-columns: 1fr 34px 1fr 34px 210px; margin-top: 14px; font-size: 11px; color: var(--body); }
+  .worlds div { text-align: center; }
+
+  /* ---------- 3. experience ---------- */
+  .exp { margin-top: 16px; display: grid; grid-template-columns: 1fr 22px 1fr 22px 1fr; align-items: stretch; }
+  .exp .link { display: flex; align-items: flex-end; justify-content: center; padding-bottom: 46px; }
+  .ecard { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 12px 12px 12px; height: 312px; display: flex; flex-direction: column; }
+  .rq { margin-top: auto; background: var(--g); color: #fff; border-radius: 6px; padding: 9px 11px; font-size: 10.5px; line-height: 1.55; font-weight: 500; }
+  .rq b { display: block; font-size: 8px; letter-spacing: .14em; color: #BFD6C8; margin-bottom: 3px; }
+  .ecard .todo { margin-top: 8px; font-size: 9px; padding: 4px 7px; }
+  .chain { margin-top: 12px; display: grid; grid-template-columns: 1fr 22px 1fr 22px 1fr; align-items: center; font-size: 11px; color: var(--body); }
+  .chain div { text-align: center; }
+  .chain b { color: var(--g); }
+  .chain .ar { color: var(--g); font-weight: 700; }
+  .ecard .head { display: flex; justify-content: space-between; align-items: baseline; }
+  .ecard .id { font-size: 10px; font-weight: 700; color: var(--g); letter-spacing: .1em; }
+  .ecard .dir { font-size: 8.5px; font-weight: 700; color: var(--g); background: var(--g-light); border-radius: 10px; padding: 2px 8px; }
+  .ecard h3 { font-size: 13.5px; color: var(--ink); margin-top: 3px; }
+  .ecard .src { font-size: 9px; color: var(--muted); margin-top: 1px; }
+  .ecard .shot { display: block; width: 100%; height: 76px; object-fit: cover; border-radius: 6px; margin-top: 8px; flex-shrink: 0; }
+  .row { margin-top: 9px; display: grid; grid-template-columns: 38px 1fr; gap: 4px; font-size: 10.5px; line-height: 1.5; }
+  .row .l { font-weight: 700; color: var(--muted); font-size: 9.5px; padding-top: 1px; }
+  .row.lim .l { color: var(--g); }
+  .row.lim .v { color: var(--ink); font-weight: 700; }
+  /* ---------- 3. per-project pages ---------- */
+  .ptitle { display: flex; align-items: center; gap: 12px; }
+  .ptitle .dir { margin-top: 10px; font-size: 9px; font-weight: 700; color: var(--g); background: var(--g-light); border-radius: 10px; padding: 3px 9px; }
+  .pmeta { margin-top: 5px; font-size: 10.5px; color: var(--muted); }
+  .pmeta i { font-style: normal; font-weight: 700; color: var(--g); margin: 0 4px; }
+  .pgrid { margin-top: 12px; display: grid; grid-template-columns: 1fr 300px; gap: 28px; }
+  ul.did { list-style: none; }
+  ul.did li { position: relative; padding: 0 0 6px 14px; margin-bottom: 6px; border-bottom: 1px solid var(--line); }
+  ul.did li::before { content: ""; position: absolute; left: 0; top: 6px; width: 6px; height: 6px; background: var(--g); }
+  ul.did b { display: block; font-size: 11.5px; color: var(--ink); }
+  ul.did span { display: block; font-size: 10px; color: var(--body); line-height: 1.5; margin-top: 1px; }
+  .rq.big { font-size: 11px; padding: 9px 14px; margin-top: 2px; }
+  .thumb { position: relative; display: block; width: 300px; height: 169px; border-radius: 8px; overflow: hidden; box-shadow: 0 8px 22px rgba(0,0,0,.10); }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .thumb .play { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: rgba(33,59,46,.82); }
+  .thumb .play::after { content: ""; position: absolute; left: 18px; top: 14px; border-left: 14px solid #fff; border-top: 9px solid transparent; border-bottom: 9px solid transparent; }
+  a.watch { display: block; margin-top: 9px; font-size: 11px; font-weight: 700; color: var(--g); text-decoration: none; }
+  a.watch i { font-style: normal; font-weight: 400; color: var(--muted); margin-left: 6px; }
+  .chips { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 5px; }
+  .chips span { font-size: 9px; font-weight: 500; color: var(--ink); background: var(--g-light); border-radius: 4px; padding: 3px 8px; }
+  .pchain { position: absolute; left: 54px; right: 54px; bottom: 54px; display: grid; grid-template-columns: 1fr 18px 1fr 18px 1fr; align-items: center; font-size: 10px; color: var(--muted); }
+  .pchain > div { text-align: center; padding: 3px 0; border-radius: 12px; }
+  .pchain b { margin-right: 4px; }
+  .pchain .on { background: var(--g); color: #fff; font-weight: 700; }
+  .pchain .ar { color: var(--g-mid); font-weight: 700; }
+  .banner { margin-top: 14px; background: var(--g-dark); color: #fff; border-radius: 8px; padding: 11px 20px; font-size: 14px; font-weight: 700; display: flex; align-items: center; gap: 14px; }
+  .banner span { font-size: 9.5px; letter-spacing: .16em; color: #A9C7B5; font-weight: 700; }
+
+  /* ---------- 4. pipeline ---------- */
+  .dirs { margin-top: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .dirs div { border-top: 3px solid var(--g); padding-top: 6px; font-size: 10.5px; font-weight: 700; color: var(--g); }
+  .dirs div i { font-style: normal; color: var(--muted); font-weight: 400; margin-left: 6px; }
+  .pipe { margin-top: 12px; display: grid; grid-template-columns: 1fr 26px 1fr 26px 1fr 26px 1fr; align-items: stretch; }
+  .blk { background: var(--g-light); border-radius: 8px; padding: 14px 14px; height: 124px; }
+  .blk .n { font-size: 9.5px; font-weight: 700; color: var(--g); letter-spacing: .1em; }
+  .blk .t { font-size: 13px; font-weight: 700; color: var(--ink); margin-top: 4px; line-height: 1.4; }
+  .blk .s { font-size: 9.5px; color: var(--body); margin-top: 6px; line-height: 1.5; }
+  .qrow { margin-top: 14px; display: grid; grid-template-columns: 1fr 26px 1fr 26px 1fr 26px 1fr; }
+  .qbox { background: var(--g); color: #fff; border-radius: 8px; padding: 14px 14px; font-size: 12.5px; line-height: 1.6; font-weight: 500; min-height: 96px; }
+  .qbox b { display: block; font-size: 8.5px; letter-spacing: .14em; color: #BFD6C8; margin-bottom: 4px; }
+  .loop { position: relative; height: 56px; margin-top: 4px; }
+
+  /* ---------- 5. evaluation ---------- */
+  .egrid { margin-top: 20px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .ecol .stage { font-size: 9.5px; font-weight: 700; color: var(--g); letter-spacing: .08em; border-top: 3px solid var(--g); padding-top: 6px; }
+  .ecol .stage.d2 { border-top-color: var(--g-dark); color: var(--g-dark); }
+  .ecol .bt { font-size: 12.5px; font-weight: 700; color: var(--ink); margin-top: 3px; }
+  .metric { margin-top: 10px; background: var(--g-light); border-radius: 8px; padding: 10px 12px; height: 70px; }
+  .metric .k { font-size: 8.5px; font-weight: 700; letter-spacing: .14em; color: var(--g); }
+  .metric .v { font-size: 13px; font-weight: 700; color: var(--ink); margin-top: 5px; line-height: 1.4; }
+  .papers { margin-top: 10px; }
+  .papers .k { font-size: 8.5px; font-weight: 700; letter-spacing: .14em; color: var(--muted); }
+  .paper { margin-top: 6px; background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--g); border-radius: 4px; padding: 7px 9px; }
+  .paper .ti { font-size: 9.5px; color: var(--ink); line-height: 1.45; font-style: italic; }
+  .paper .vn { font-size: 8.5px; font-weight: 700; color: var(--g); margin-top: 3px; }
+  .paper .why { font-size: 8.5px; color: var(--muted); margin-top: 2px; }
+  .note { position: absolute; left: 54px; right: 54px; bottom: 54px; font-size: 10px; color: var(--muted); }
+
+  /* ---------- 6. plan ---------- */
+  table.plan { margin-top: 14px; width: 100%; border-collapse: collapse; font-size: 12px; }
+  table.plan th { text-align: left; font-size: 9px; letter-spacing: .14em; color: var(--g); font-weight: 700; padding: 0 10px 6px; border-bottom: 2px solid var(--g); }
+  table.plan td { padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; line-height: 1.5; }
+  table.plan td.when { width: 108px; font-weight: 700; color: var(--ink); white-space: nowrap; }
+  table.plan td.what { color: var(--body); }
+  table.plan td.out .kw { font-size: 9.5px; font-weight: 700; color: var(--muted); letter-spacing: .04em; }
+  table.plan td.out { width: 250px; font-weight: 700; color: var(--g); }
+  table.plan td.stg { width: 74px; }
+  .mkw { margin-top: 4px; display: flex; flex-wrap: wrap; gap: 4px; }
+  .mkw span { font-size: 8.5px; font-weight: 700; color: var(--g); border: 1px solid var(--g-mid); border-radius: 3px; padding: 1px 6px; letter-spacing: .02em; }
+  .chip { display: inline-block; font-size: 8.5px; font-weight: 700; border-radius: 10px; padding: 2px 8px; }
+  .chip.base { background: #ECECE7; color: var(--muted); }
+  .chip.d1 { background: var(--g-light); color: var(--g); }
+  .chip.d2 { background: var(--g); color: #fff; }
+  .chip.real { background: var(--g-dark); color: #fff; }
+  .s2r { margin-top: 14px; display: grid; grid-template-columns: 108px 1fr; align-items: center; gap: 0; }
+  .s2r .lbl { font-size: 9px; font-weight: 700; letter-spacing: .12em; color: var(--muted); padding-left: 10px; }
+  .s2r .bar { display: grid; grid-template-columns: 3fr 1fr; height: 30px; border-radius: 6px; overflow: hidden; font-size: 10.5px; font-weight: 700; }
+  .s2r .sim { background: var(--g-light); color: var(--g); display: flex; align-items: center; padding-left: 14px; }
+  .s2r .real { background: var(--g-dark); color: #fff; display: flex; align-items: center; justify-content: center; }
+
+  /* ---------- 8. profile (appendix) ---------- */
+  .prof { margin-top: 18px; display: grid; grid-template-columns: 1fr 1.08fr; gap: 30px; }
+  .prof .sec { font-size: 9px; font-weight: 700; letter-spacing: .16em; color: var(--g); border-bottom: 2px solid var(--g); padding-bottom: 5px; }
+  .tl { margin-top: 4px; }
+  .tl .it { display: grid; grid-template-columns: 92px 1fr; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .tl .d { font-size: 9.5px; font-weight: 700; color: var(--muted); padding-top: 2px; }
+  .tl .t { font-size: 12px; font-weight: 700; color: var(--ink); }
+  .tl .o { font-size: 9.5px; color: var(--g); font-weight: 700; margin-top: 1px; }
+  .tl .s { font-size: 9.5px; color: var(--body); margin-top: 3px; line-height: 1.5; }
+  .pj { margin-top: 4px; }
+  .pj .it { display: grid; grid-template-columns: 1fr 110px; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .pj .t { font-size: 11px; color: var(--ink); font-weight: 500; }
+  .pj .t b { color: var(--g); font-size: 9px; margin-right: 6px; letter-spacing: .06em; }
+  .pj .d { font-size: 9.5px; color: var(--muted); text-align: right; }
+  .acts { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; }
+  .acts div { font-size: 9.5px; color: var(--body); line-height: 1.45; }
+  .acts b { display: block; font-size: 8.5px; letter-spacing: .1em; color: var(--muted); }
+  /* ---------- 7. closing ---------- */
+  .close { background: var(--g-dark); padding: 0; }
+  .close .wrap { position: absolute; left: 86px; right: 86px; top: 70px; }
+  .close .eyebrow { color: #A9C7B5; }
+  .contrib { margin-top: 16px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .contrib div { border-top: 2px solid #4E7A62; padding-top: 10px; }
+  .contrib b { display: block; font-size: 13px; color: #fff; }
+  .contrib span { display: block; font-size: 10.5px; color: #C4D6CB; margin-top: 6px; line-height: 1.6; }
+  .close h1 { font-size: 40px; color: #fff; margin-top: 64px; font-weight: 700; letter-spacing: -.02em; }
+  .close .motto { margin-top: 10px; font-size: 12px; color: #C4D6CB; letter-spacing: .01em; }
+  .close .link { margin-top: 18px; }
+  .close .link .k { font-size: 9px; font-weight: 700; letter-spacing: .16em; color: #A9C7B5; }
+  .close .link .v { font-size: 14px; color: #fff; margin-top: 4px; }
+  .close .footer { border-top-color: #3A5A49; color: #8FAF9C; }
+</style>
+</head>
+<body>
+
+<!-- ============ 1. COVER ============ -->
+<section class="slide cover">
+  <div class="bar"></div>
+  <div class="left">
+    <div class="eyebrow">RESEARCH INTEREST &amp; PLAN · M.S. APPLICATION</div>
+    <h1>KAIST RIRO Lab <br> 2027년 가을학기 석사과정 지원<br> Research Interest & Plan </h1>
+    <div class="who"><b>김용훈</b><span>Yonghun Kim</span></div>
+  </div>
+  <div class="photo"></div>
+</section>
+
+<!-- ============ 2. INTEREST ============ -->
+<section class="slide">
+  <div class="eyebrow">01 / GENERAL INTEREST</div>
+  <div class="lead">
+    <p>다양한 산업 현장에 Physical AI 기술이 도입될 수 있도록, <em>로봇 학습 데이터의 확보와 확장</em>, 그리고 파운데이션 모델을 실제 로봇 행동으로 연결하기 위한 <em>Grounding 및 Reasoning</em> 연구에 관심이 있습니다.</p>
+  </div>
+
+  <div class="qflow">
+
+    <div class="qcard">
+      <div class="k">QUESTION 01</div>
+      <div class="t"> Robot Data </div>
+      <div class="q">로봇이 언어 모델처럼 높은 추론 능력을 갖추기 위해서, 로봇 데이터를 어떻게 확보하고 확장할 것인가?</div>
+    </div>
+
+    <div class="arrow"><svg width="22" height="14" viewBox="0 0 22 14"><path d="M0 7h18M13 2l6 5-6 5" stroke="#2F5D46" stroke-width="2" fill="none"/></svg></div>
+
+    <div class="qcard">
+      <div class="k">QUESTION 02</div>
+      <div class="t"> Grounding &amp; Reasoning </div>
+      <div class="q">디지털 세계에서 학습한 모델을 어떻게 물리 세계의 실제 행동에 grounding할 것인가?</div>
+    </div>
+
+    <div class="arrow"><svg width="22" height="14" viewBox="0 0 22 14"><path d="M0 7h18M13 2l6 5-6 5" stroke="#2F5D46" stroke-width="2" fill="none"/></svg></div>
+
+    <div class="goal">
+      <div class="k">GOAL</div>
+      <div class="t">산업 현장에서 동작하는 Physical AI</div>
+      <div class="s">사람의 시연에서 배우고,<br>실제 환경에서 Long-horizon Task를 해내는 로봇</div>
+    </div>
+
+  </div>
+
+  <div class="worlds">
+    <div><b>→ 방향 1</b> · 시연 데이터 취득과 구조화</div><div></div><div><b>→ 방향 2</b> · 장기 작업 계획과 실패 회복</div><div></div><div></div>
+  </div>
+
+  <div class="footer"><span>Yonghun Kim · Research Interest &amp; Plan</span><span>02</span></div>
+</section>
+
+<!-- ============ 3. EXPERIENCE A / B / C ============ -->
+<section class="slide">
+  <div class="eyebrow">02 / EXPERIENCE → RESEARCH QUESTION · A</div>
+  <div class="ptitle"><h2>A. 사람의 수어 시연 데이터 취득</h2><span class="dir">→ 방향 1</span></div>
+  <div class="pmeta">수어 휴머노이드 <i>2026.03 — 2026.11</i> · VR 기반 원격조작 프레임워크 <i>2026.06 — 2026.09</i></div>
+
+  <div class="pgrid">
+    <div>
+      <ul class="did">
+        <li><b>VR 기반 실시간 모션 기록</b><span>Pinocchio · Dex-Retargeting 기반 Retargeting · IK 모듈로 VR 기기에서 팔(7-DoF×2) · 손(10-DoF×2) · 허리(1-DoF) · 목(2-DoF)의 실시간 움직임을 기록</span></li>
+        <li><b>VR 원격조작 데이터 파이프라인</b><span>Meta Quest 3로 7-DoF 팔과 10-DoF 손을 제어하고, DORA.rs로 입력 장치와 로봇 제어를 연결한 실시간 조작 시스템 구현</span></li>
+        <li><b>실시간 수어 표현 제어</b><span>CAN 기반 팔 · 손 실시간 제어 인터페이스를 ros2_control과 연계해 안정적인 수어 표현 플로우 구현</span></li>
+        <li><b>한국 수어 단어 인식</b><span>TCN 기반으로 웹캠 영상에서 한국 수어 단어를 인식하는 어플리케이션 구현</span></li>
+      </ul>
+      <div class="rq big"><b>RESEARCH QUESTION</b>사람마다 다른 관절 특성을 비전으로 추정하고 반영하면, 여러 사용자가 초기 세팅 없이 간편하게 원격조작 데이터를 수집할 수 있을까?</div>
+    </div>
+    <div>
+      <a class="thumb" href="https://khyst.github.io"><img src="img/thumb_a.jpg" alt="수어 휴머노이드 데모"><span class="play"></span></a>
+      <a class="watch" href="https://khyst.github.io">▶ 데모 영상 보기 <i>khyst.github.io</i></a>
+      <div class="chips"><span>Pinocchio</span><span>DexRetargeting</span><span>Meta Quest 3</span><span>DORA.rs</span><span>ros2_control</span><span>CAN</span><span>TCN</span></div>
+    </div>
+  </div>
+
+  <div class="pchain">
+    <div class="on"><b>A</b> 비전으로 간편하게 모으고</div><div class="ar">→</div>
+    <div><b>B</b> 가려짐에도 강인하게 인식하고</div><div class="ar">→</div>
+    <div><b>C</b> 의도를 이해해 행동으로 옮긴다</div>
+  </div>
+  <div class="footer"><span>Yonghun Kim · Research Interest &amp; Plan</span><span>03</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">02 / EXPERIENCE → RESEARCH QUESTION · B</div>
+  <div class="ptitle"><h2>B. 카메라 기반 사람 자세 인식</h2><span class="dir">→ 방향 1</span></div>
+  <div class="pmeta">단안 카메라 기반 제스처 인식 및 로봇 연동 <i>2025.06 — 2025.12</i></div>
+
+  <div class="pgrid">
+    <div>
+      <ul class="did">
+        <li><b>키포인트 기반 상체 자세 인식</b><span>YOLOv10-Pose의 2D 키포인트로 웹캠 영상에서 사람의 상체 자세를 추정</span></li>
+        <li><b>기하학적 관절 추정</b><span>키포인트 간 관계에 제2 코사인 법칙을 적용해 관절 각도를 계산</span></li>
+        <li><b>제스처에서 로봇 모션으로</b><span>규칙 기반 FSM으로 제스처를 판별하고, 대응하는 로봇 모션과 연동</span></li>
+      </ul>
+      <div class="rq big"><b>RESEARCH QUESTION</b>FoV에 따른 Self-Occlusion 등의 문제 따라 달라지는 인식 정확도를, Multi-modality 입력을 통해서 강인한 모델로 개선할 수 있을까?</div>
+    </div>
+    <div>
+      <a class="thumb" href="https://khyst.github.io"><img src="img/thumb_b.jpg" alt="웹캠 제스처 인식 데모"><span class="play"></span></a>
+      <a class="watch" href="https://khyst.github.io">▶ 데모 영상 보기 <i>khyst.github.io</i></a>
+      <div class="chips"><span>YOLOv10-Pose</span><span>Geometry</span><span>Gesture FSM</span></div>
+    </div>
+  </div>
+
+  <div class="pchain">
+    <div><b>A</b> 비전으로 간편하게 모으고</div><div class="ar">→</div>
+    <div class="on"><b>B</b> 가려짐에도 강인하게 인식하고</div><div class="ar">→</div>
+    <div><b>C</b> 의도를 이해해 행동으로 옮긴다</div>
+  </div>
+  <div class="footer"><span>Yonghun Kim · Research Interest &amp; Plan</span><span>04</span></div>
+</section>
+
+<section class="slide">
+  <div class="eyebrow">02 / EXPERIENCE → RESEARCH QUESTION · C</div>
+  <div class="ptitle"><h2>C. 양팔 휴머노이드의 조작과 작업 수행</h2><span class="dir">→ 방향 2</span></div>
+  <div class="pmeta">38-DoF 양팔 모바일 휴머노이드 물체 조작 시스템 <i>2026.02 — 2026.09</i></div>
+
+  <div class="pgrid">
+    <div>
+      <ul class="did">
+        <li><b>CAD 기반 기구학 모델링</b><span>38-DoF 모바일 휴머노이드의 URDF/SRDF를 CAD로부터 생성 · 최적화하고, Google Nano Banana로 합성한 3D 메시로 Gazebo · Isaac Sim 시뮬레이션 환경 구성</span></li>
+        <li><b>하드웨어 인터페이스와 제어</b><span>커스텀 ros2_control 하드웨어 인터페이스로 상위 모션 계획과 하위 액추에이터 명령을 연결하고, CAN-FD 통신으로 실시간성과 안정성 확보</span></li>
+        <li><b>물체 파지와 조작</b><span>FoundationPose · RT-DETR · MoveIt 2를 통합한 end-to-end 작업 수행 워크플로로 다양한 물체의 파지 · 조작 수행</span></li>
+        <li><b>자동 데이터 처리</b><span>OWL-ViT 기반 이미지 처리 및 자동 라벨링 파이프라인 구축</span></li>
+      </ul>
+      <div class="rq big"><b>RESEARCH QUESTION</b>“물병 뚜껑을 열어 줘”라는 사용자 의도를 자세히 이해한다면, 작업에 필요한 부위의 자세와 자세한 조작 방법까지 추론할 수 있을까?</div>
+    </div>
+    <div>
+      <a class="thumb" href="https://khyst.github.io"><img src="img/thumb_c.jpg" alt="물체 파지 및 이동 데모"><span class="play"></span></a>
+      <a class="watch" href="https://khyst.github.io">▶ 데모 영상 보기 <i>khyst.github.io</i></a>
+      <div class="chips"><span>ROS 2</span><span>MoveIt 2</span><span>FoundationPose</span><span>RT-DETR</span><span>OWL-ViT</span><span>Isaac Sim</span><span>CAN-FD</span></div>
+    </div>
+  </div>
+
+  <div class="pchain">
+    <div><b>A</b> 비전으로 간편하게 모으고</div><div class="ar">→</div>
+    <div><b>B</b> 가려짐에도 강인하게 인식하고</div><div class="ar">→</div>
+    <div class="on"><b>C</b> 의도를 이해해 행동으로 옮긴다</div>
+  </div>
+  <div class="footer"><span>Yonghun Kim · Research Interest &amp; Plan</span><span>05</span></div>
+</section>
+
+<!-- ============ 4. PIPELINE ============ -->
+<section class="slide">
+  <div class="eyebrow">03 / RESEARCH QUESTIONS &amp; APPROACH</div>
+  <h2>사람 시연에서 실패에 강인한 장기 작업까지</h2>
+
+  <div class="dirs">
+    <div>방향 1 · 시연 데이터 취득과 구조화<i>← 경험 A · B</i></div>
+    <div>방향 2 · 장기 작업 계획과 실패 회복<i>← 경험 C</i></div>
+  </div>
+
+  <div class="pipe">
+    <div class="blk"><div class="n">STEP 1</div><div class="t">카메라 + IMU로<br>사람 시연 취득</div><div class="s">센서 융합으로 가려짐에 강인한 손·팔 동작 취득</div></div>
+    <div class="arrow"><svg width="20" height="14" viewBox="0 0 20 14"><path d="M0 7h16M11 2l6 5-6 5" stroke="#2F5D46" stroke-width="2" fill="none"/></svg></div>
+    <div class="blk"><div class="n">STEP 2</div><div class="t">하위 작업 · 의도로<br>분할</div><div class="s">시연을 하위 작업으로 나누고 작업 의도·순서를 추출</div></div>
+    <div class="arrow"><svg width="20" height="14" viewBox="0 0 20 14"><path d="M0 7h16M11 2l6 5-6 5" stroke="#2F5D46" stroke-width="2" fill="none"/></svg></div>
+    <div class="blk"><div class="n">STEP 3</div><div class="t">VLM / VLA 기반<br>장기 작업 계획</div><div class="s">추출한 작업 구조와 VLM 장면 이해로 TAMP 수행</div></div>
+    <div class="arrow"><svg width="20" height="14" viewBox="0 0 20 14"><path d="M0 7h16M11 2l6 5-6 5" stroke="#2F5D46" stroke-width="2" fill="none"/></svg></div>
+    <div class="blk"><div class="n">STEP 4</div><div class="t">실행 중 실패 감지<br>→ 재계획</div><div class="s">장면 그래프로 실패를 진단하고 재계획 (필요 시 RL로 회복 동작 학습)</div></div>
+  </div>
+
+  <div class="qrow">
+    <div class="qbox"><b>RQ 1</b>가려짐 상황에서도 손 자세를 안정적으로 추정하려면?</div><div></div>
+    <div class="qbox"><b>RQ 2</b>사람 시연에서 작업 순서와 의도를 어떻게 자동으로 뽑아낼까?</div><div></div>
+    <div class="qbox"><b>RQ 3</b>VLM의 계획을 실제 로봇 행동으로 어떻게 grounding할까?</div><div></div>
+    <div class="qbox"><b>RQ 4</b>실패를 어떻게 감지하고, 어디서부터 다시 계획할까?</div>
+  </div>
+
+  <!-- replanning loop: STEP 4 → STEP 3 -->
+  <div class="loop">
+    <svg width="852" height="56" viewBox="0 0 852 56" style="position:absolute;left:0;top:0">
+      <path d="M752 2 V30 Q752 40 742 40 H542 Q532 40 532 30 V8" stroke="#2F5D46" stroke-width="1.6" fill="none" stroke-dasharray="4 3"/>
+      <path d="M527 12 l5 -7 5 7" stroke="#2F5D46" stroke-width="1.6" fill="none"/>
+      <text x="642" y="52" text-anchor="middle" font-size="10" fill="#2F5D46" font-weight="700" font-family="Noto Sans KR">실패 시 재계획 loop</text>
+    </svg>
+  </div>
+
+  <div class="footer"><span>Yonghun Kim · Research Interest &amp; Plan</span><span>06</span></div>
+</section>
+
+<!-- Un required -->
+
+<!-- ============ 6. PLAN ============ -->
+<section class="slide">
+  <div class="eyebrow">04 / M.S. RESEARCH PLAN</div>
+  <h2>석사 2년 연구 계획</h2>
+
+  <table class="plan">
+    <thead><tr><th>시기</th><th></th><th>할 일</th><th>산출물</th></tr></thead>
+    <tbody>
+      <tr><td class="when">입학 전</td><td class="stg"><span class="chip base">기초</span></td><td class="what">딥러닝 및 강화학습 기초, 로봇 학습 핵심 논문 기초 습득<div class="mkw"><span>Imitation Learning</span><span>PPO · SAC</span><span>Transformer</span></div></td><td class="out">Obsidian을 통한 지식 Database화</td></tr>
+      <tr><td class="when">1학기</td><td class="stg"><span class="chip d1">방향 1</span></td><td class="what">카메라·IMU 융합 시연 수집 파이프라인, 소규모 데이터셋 구축<div class="mkw"><span>Multi-modal Sensor Fusion</span><span>Dex Retargeting</span></div></td><td class="out">데이터셋과 베이스라인</td></tr>
+      <tr><td class="when">2학기</td><td class="stg"><span class="chip d1">방향 1</span></td><td class="what">시연을 하위 작업으로 분할하고 의도 추출<div class="mkw"><span>Temporal Action Segmentation</span></div></td><td class="out">국내 학회 또는 워크숍 논문 투고</td></tr>
+      <tr><td class="when">3학기</td><td class="stg"><span class="chip d2">방향 2</span></td><td class="what">추출한 구조로 VLM 기반 장기 작업 계획과 실패 감지·재계획, Isaac Sim 평가<div class="mkw"><span>VLM / VLA</span><span>TAMP</span><span>Scene Graph</span></div></td><td class="out">주 논문 실험</td></tr>
+      <tr><td class="when">4학기</td><td class="stg"><span class="chip real">실제 로봇</span></td><td class="what">실제 로봇 검증, 논문 투고, 학위논문<div class="mkw"><span>Sim-to-Real</span><span>Domain Randomization</span><span>Domain Adaptation</span></div></td><td class="out">유명 국제 학회 · 저널 투고<br><span class="kw">RA-L · ICRA</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="s2r">
+    <div class="lbl">ENVIRONMENT</div>
+    <div class="bar">
+      <div class="sim">Isaac Sim 중심으로 빠르게 반복 — 데이터 · 분할 · 계획 · 실패 회복 실험</div>
+      <div class="real">실제 로봇 검증</div>
+    </div>
+  </div>
+
+  <div class="footer"><span>Yonghun Kim · Research Interest &amp; Plan</span><span>07</span></div>
+</section>
+
+<!-- ============ 8. PROFILE (APPENDIX) ============ -->
+<section class="slide">
+  <div class="eyebrow">APPENDIX / PROFILE</div>
+  <h2>경력 소개</h2>
+
+  <div class="prof">
+    <div>
+      <div class="sec">EXPERIENCE &amp; EDUCATION</div>
+      <div class="tl">
+        <div class="it"><span class="d">2026.09 —</span><div><div class="t">AI Robotics KR 2027 운영진</div><div class="o">AI Robotics KR (AIRK) · Operating Manager</div></div></div>
+        <div class="it"><span class="d">2025.01 — 2026.11</span><div><div class="t">Research Engineer</div><div class="o">RASTECH · 로봇연구소</div><div class="s">모바일 휴머노이드의 인지·작업 및 모션 계획·제어 파이프라인 개발, 이기종 로봇의 실시간 통신과 텔레메트리 백엔드 구축</div></div></div>
+        <div class="it"><span class="d">2023 — 2024</span><div><div class="t">학부연구생</div><div class="o">Network Management Laboratory @ KU Sejong</div><div class="s">다중 자율주행 차량의 전역 경로 계획을 시각화하는 GUI 개발</div></div></div>
+        <div class="it"><span class="d">2022 — 2023</span><div><div class="t">학부연구생</div><div class="o">Artificial Intelligence System Laboratory @ KU Sejong</div><div class="s">시각장애인을 위한 음성 기반 실내 안내 로봇 개발</div></div></div>
+        <div class="it"><span class="d">2019.03 — 2025.02</span><div><div class="t">고려대학교 세종캠퍼스 컴퓨터융합소프트웨어학과</div><div class="o">최우등 졸업 (Great Honored Student)</div></div></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="sec">PROJECTS @ RASTECH</div>
+      <div class="pj">
+        <div class="it"><span class="t"><b>P1</b>휴머노이드 로봇의 수어 인식 및 수어 표현 어플리케이션</span><span class="d">2026.03 — 2026.11</span></div>
+        <div class="it"><span class="t"><b>P2</b>38-DoF 양팔 모바일 휴머노이드 물체 조작 시스템</span><span class="d">2026.02 — 2026.09</span></div>
+        <div class="it"><span class="t"><b>P3</b>모바일 휴머노이드 원격조작 프레임워크</span><span class="d">2026.06 — 2026.09</span></div>
+        <div class="it"><span class="t"><b>P4</b>단안 카메라 기반 제스처 인식 및 로봇 연동</span><span class="d">2025.06 — 2025.12</span></div>
+        <div class="it"><span class="t"><b>P5</b>캐릭터 로봇 모션 제어 및 LLM 상호작용</span><span class="d">2025.03 — 2025.12</span></div>
+        <div class="it"><span class="t"><b>P6</b>이기종 로봇 통합 관제 및 제어 브릿지 백엔드</span><span class="d">2025.04 — 2026.09</span></div>
+      </div>
+      <div class="acts">
+        <div><b>PUBLICATION · 2024</b>Pre-processing Trends in Public Datasets for Application Traffic Classification (KICS Winter Conf.)</div>
+        <div><b>AWARD · 2023</b>KT 자율주행 부트캠프 경진대회 1위</div>
+        <div><b>SCHOLARSHIP · 2023</b>국가 이공계 우수 장학생 (과학기술정보통신부)</div>
+        <div><b>COURSE · 2026</b>미래를 열어가는 로봇 신기술 및 응용 III (서울대학교 K-MOOC)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer"><span>Yonghun Kim · Research Interest &amp; Plan</span><span>08</span></div>
+</section>
+
+<!-- ============ 7. CLOSING ============ -->
+<section class="slide close">
+  <div class="wrap">
+    <h1>감사합니다.</h1>
+    <div class="motto">매일 매일 도전하고, 배우는 자세의 연구자로서 성장하겠습니다.</div>
+    <div class="link"><div class="k">PORTFOLIO Site</div><div class="v">https://khyst.github.io</div></div>
+  </div>
+  <div class="footer"><span>Yonghun Kim · Research Interest &amp; Plan</span><span>09</span></div>
+</section>
+
+
+</body>
+</html>
