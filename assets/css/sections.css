@@ -58,9 +58,6 @@ nav { display: flex; flex-wrap: wrap; gap: 24px; font-size: 12px; }
 .features { padding: 0; margin: 0 0 24px; list-style: none; }
 .features li { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
 .features strong { display: block; font-weight: 600; color: var(--text); margin-bottom: 4px; }
-.project-meta { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 13px; margin: 0 0 24px; }
-.project-meta dt { font-size: 10px; letter-spacing: .6px; font-weight: 650; color: var(--accent); padding-top: 3px; }
-.project-meta dd { margin: 0; color: var(--muted); }
 .research-question { padding-left: 18px; border-left: 2px solid var(--line); }
 .research-question span { font-size: 10px; letter-spacing: .6px; color: var(--accent); }
 .research-question p { font-size: 13px; margin: 8px 0 0; color: var(--muted); }
@@ -77,6 +74,7 @@ video { display: block; width: 100%; aspect-ratio: 16 / 10; background: #e6eae3;
 .other-projects article > p:not(.date) { font-size: 14px; color: var(--muted); }
 .other-projects .project-points { margin: 0 0 20px; padding-left: 18px; font-size: 14px; color: var(--muted); }
 .other-projects .project-points li { margin-bottom: 8px; }
+.other-projects article > :last-child { margin-bottom: 0; }
 .pipeline { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 22px 0; font-size: 12px; text-align: center; }
 .pipeline span { border: 1px solid var(--line); border-radius: 4px; padding: 12px; }
 .pipeline b { font-weight: 400; color: var(--accent); }
