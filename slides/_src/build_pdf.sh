@@ -1,16 +1,17 @@
 #!/usr/bin/env bash
 # Build slide PDFs from HTML with headless Chrome/Edge.
-#   bash slides/_src/build_pdf.sh                 -> 모든 덱 (POSTECH RLLab, KAIST RIRO)
-#   bash slides/_src/build_pdf.sh rllab|riro      -> 해당 덱만
-#   bash slides/_src/build_pdf.sh in.html out.pdf -> 임의 파일
+#   bash slides/_src/build_pdf.sh                      -> 모든 덱 (공통 포트폴리오, POSTECH RLLab, KAIST RIRO)
+#   bash slides/_src/build_pdf.sh portfolio|rllab|riro -> 해당 덱만
+#   bash slides/_src/build_pdf.sh in.html out.pdf      -> 임의 파일
 set -euo pipefail
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-if [[ $# -eq 0 || "${1:-}" == "rllab" || "${1:-}" == "riro" ]]; then
+if [[ $# -eq 0 || "${1:-}" == "rllab" || "${1:-}" == "riro" || "${1:-}" == "portfolio" ]]; then
   decks=()
   [[ $# -eq 0 || "$1" == "rllab" ]] && decks+=("rllab_postech.html:portfolio_slids_kimyonghun_rllab_postech.pdf")
   [[ $# -eq 0 || "$1" == "riro"  ]] && decks+=("riro_kaist.html:portfolio_slids_kimyonghun_riro_kaist.pdf")
+  [[ $# -eq 0 || "$1" == "portfolio" ]] && decks+=("portfolio.html:portfolio_slides_kimyonghun.pdf")
   for d in "${decks[@]}"; do
     bash "${BASH_SOURCE[0]}" "$DIR/${d%%:*}" "$DIR/../${d##*:}"
   done
