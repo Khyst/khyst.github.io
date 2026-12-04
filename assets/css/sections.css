@@ -58,6 +58,9 @@ nav { display: flex; flex-wrap: wrap; gap: 24px; font-size: 12px; }
 .features { padding: 0; margin: 0 0 24px; list-style: none; }
 .features li { font-size: 14px; color: var(--muted); margin-bottom: 18px; }
 .features strong { display: block; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.project-meta { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; font-size: 13px; margin: 0 0 24px; }
+.project-meta dt { font-size: 10px; letter-spacing: .6px; font-weight: 650; color: var(--accent); padding-top: 3px; }
+.project-meta dd { margin: 0; color: var(--muted); }
 .research-question { padding-left: 18px; border-left: 2px solid var(--line); }
 .research-question span { font-size: 10px; letter-spacing: .6px; color: var(--accent); }
 .research-question p { font-size: 13px; margin: 8px 0 0; color: var(--muted); }
@@ -65,6 +68,7 @@ nav { display: flex; flex-wrap: wrap; gap: 24px; font-size: 12px; }
 video { display: block; width: 100%; aspect-ratio: 16 / 10; background: #e6eae3; object-fit: contain; border: 1px solid var(--line); border-radius: 5px; }
 .media figcaption { font-size: 10px; color: var(--accent); padding: 10px 0; display: flex; gap: 15px; }
 .media figcaption span { color: var(--muted); }
+.media figcaption small { font-size: inherit; opacity: .75; }
 .extra-media { font-size: 13px; color: var(--muted); margin-top: 12px; }
 .extra-media summary { cursor: pointer; margin-bottom: 10px; }
 .other-projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; border-top: 1px solid var(--line); padding-top: 38px; }
